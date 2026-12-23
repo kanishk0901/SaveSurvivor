@@ -1,0 +1,9 @@
+node_modules/
+reports/
+dist/
+coverage/
+.env*
+*.log
+*.trace
+test-results/
+.local/
