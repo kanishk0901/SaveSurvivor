@@ -1,7 +1,7 @@
 {
   "name": "savesurvivor",
   "version": "0.1.0",
-  "description": "Check whether visible user data survives an upgrade between two local static web builds.",
+  "description": "Check whether returning users can still see their data after a web app upgrade. Portable build and testing limited to Windows x64.",
   "type": "module",
   "license": "UNLICENSED",
   "private": true,

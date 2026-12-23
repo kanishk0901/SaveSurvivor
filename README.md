@@ -6,6 +6,9 @@ UI in a disposable Chromium context and checks the new UI after reload.
 Local storage changes provide diagnostic evidence. The declared UI checks
 decide the outcome.
 
+**Platform** — The portable build is for Windows x64. Testing so far covers
+Windows x64 only.
+
 ![The broken Pocket Notes upgrade shows three notes before the upgrade and zero afterward, despite retaining the old key.](docs/upgrade.png)
 
 ## Try it
