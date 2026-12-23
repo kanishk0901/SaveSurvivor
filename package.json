@@ -1,0 +1,41 @@
+{
+  "name": "savesurvivor",
+  "version": "0.1.0",
+  "description": "Check whether visible user data survives an upgrade between two local static web builds.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "savesurvivor": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "examples",
+    "tests",
+    "tools/demo.js",
+    "tools/overview.html",
+    "README.md",
+    "CHANGELOG.md",
+    "docs/upgrade.png"
+  ],
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:e2e": "node --test tests/upgrade.test.js",
+    "demo": "node tools/demo.js",
+    "demo:broken": "node src/cli.js run --config examples/notes/broken.json",
+    "demo:fixed": "node src/cli.js run --config examples/notes/fixed.json"
+  },
+  "keywords": [
+    "localstorage",
+    "playwright",
+    "migration",
+    "regression-testing",
+    "local-first"
+  ],
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

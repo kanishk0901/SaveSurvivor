@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
+<title>SaveSurvivor · Upgrade comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f9;color:#102d36;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header div{max-width:1000px;width:90%;margin:auto}
+header{background:#102d36;color:white}
+header div,.top,b{display:flex;align-items:center;gap:12px}
+header div{height:72px;font-size:21px;letter-spacing:-.6px;font-weight:650}
+header small{margin-left:auto;color:#c2dddb;font-weight:400;font-size:14px;letter-spacing:0}
+h1{font-size:clamp(32px,4.5vw,50px);line-height:1.14;letter-spacing:-1.8px;margin:54px 0 14px}
+p{color:#4d6471;margin:0;max-width:650px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.card{display:flex;flex-direction:column;padding:30px 32px 20px;text-decoration:none;color:inherit;border-radius:16px;background:white;border:1px solid #d7e1e5;box-shadow:0 3px 6px #29414c05}
+.card:hover,.card:focus-visible{border-color:#00745f;box-shadow:0 4px 16px #29414c10}
+.top{color:#516675;font-size:14px}
+.top span{padding:5px 10px;font-weight:700;letter-spacing:1px;font-size:12px;border-radius:6px;color:#694b1f;background:#fff1d8}
+.top .PASS{background:#d8f5e9;color:#00674d}
+.top .FAIL{background:#ffe4e4;color:#a72d38}
+h2{margin:20px 0 6px;letter-spacing:-.7px;font-size:25px}
+.card p{flex:1;max-width:350px}
+.score{font-size:50px;line-height:1.2;letter-spacing:-1px;font-weight:650;margin:22px 0}
+.score small{font-size:15px;font-weight:400;letter-spacing:0;color:#4d6471;margin-left:4px}
+i{font-weight:400;color:#79919d;font-style:normal}
+b{padding-top:15px;border-top:1px solid #e3ebef;color:#006b59;font-weight:600;justify-content:space-between}
+em{font-size:24px;font-style:normal}
+footer{margin:28px 0 44px;color:#526675;font-size:14px}
+@media(max-width:700px){section{grid-template-columns:1fr}.card{padding:20px}h1{margin-top:30px}header small{font-size:12px}}
+</style></head>
+<body>
+<header><div><svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+<path fill="#68e1c2" d="M15 1 28 6v9c0 7-7 13-13 16C9 28 2 22 2 15V6Z"/>
+<path stroke="#102d36" fill="none" stroke-width="3" stroke-linejoin="round" d="m8 15 5 5 9-10"/></svg>SaveSurvivor<small>Upgrade comparison</small></div></header>
+<main>
+<h1>Did the notes survive?</h1>
+<p>Two upgrades start with the same three synthetic notes. Each runs in a fresh browser context. Open a result to compare the screens and storage keys.</p>
+<section aria-label="Pocket Notes upgrade reports"><!--results--></section>
+<footer>Pocket Notes &nbsp; / &nbsp; v1.0 → v2.0 &nbsp; · &nbsp; Chromium &nbsp; · &nbsp; localStorage</footer>
+</main></body></html>

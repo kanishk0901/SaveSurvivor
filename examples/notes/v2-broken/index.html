@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Notes</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;color:#252c3a;background:#f1efe9;font:22px/1.45 system-ui,sans-serif}
+main {max-width:800px;margin:48px auto;padding:0 24px}
+header,form,li {display:flex;align-items:center;gap:12px}
+header {justify-content:space-between}
+h1 {font:normal 48px/1.2 Georgia,serif;letter-spacing:-1px;margin:0}
+small,li span {font:600 17px monospace;color:#766d61}
+form {margin:24px 0 14px}
+input,button {font:inherit;color:inherit;padding:13px 16px;border:1px solid #d8d5cd;border-radius:9px}
+input {flex:1;min-width:0}
+button {cursor:pointer;background:#284c45;color:white;border-color:transparent;font-weight:600}
+ul {list-style:none;padding:0;margin:0}
+li {background:#fffefa;border:1px solid #dedcd4;margin:9px 0;padding:11px 16px;border-radius:9px}
+li strong {flex:1;overflow-wrap:anywhere;font-weight:550}
+li button {color:#43635c;background:transparent;font-size:18px;padding:6px}
+li span {color:#978b78;margin-right:4px}
+button:hover {text-decoration:underline}
+#empty {text-align:center;padding:58px 0;border:1px dashed #bbb5a9;border-radius:10px;color:#665e51}
+</style>
+<main>
+  <header><h1>Pocket Notes</h1><small id="version">2.0</small></header>
+  <form><input id="note" aria-label="Note" placeholder="Write a note…" required maxlength="100">
+    <button id="save">Add note</button></form>
+  <ul id="notes"></ul>
+  <p id="empty">No notes yet</p>
+</main>
+<script>
+const key = 'notes-v2'
+const notes = JSON.parse(localStorage.getItem(key) ?? '[]')
+const input = document.querySelector('#note')
+const save = document.querySelector('#save')
+let editing = -1
+function render() {
+  const list = document.querySelector('#notes')
+  list.replaceChildren()
+  document.querySelector('#empty').hidden = notes.length > 0
+  notes.forEach((note, i) => {
+    const row = document.createElement('li')
+    const number = document.createElement('span')
+    const title = document.createElement('strong')
+    const edit = document.createElement('button')
+    number.textContent = String(i+1).padStart(2,'0')
+    title.id = 'title-' + i
+    title.textContent = note
+    edit.id = 'edit-' + i
+    edit.textContent = 'Edit'
+    edit.onclick = () => {
+      editing = i
+      input.value = title.textContent
+      input.focus()
+      save.textContent = 'Save note'
+    }
+    row.append(number,title,edit)
+    list.append(row)
+  })
+}
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  const value = input.value
+  if (editing < 0) notes.push(value)
+  else notes[editing] = value
+  localStorage.setItem(key, JSON.stringify(notes))
+  editing = -1
+  input.value = ''
+  save.textContent = 'Add note'
+  render()
+}
+render()
+document.querySelector('main').id = 'ready'
+</script>
+</html>

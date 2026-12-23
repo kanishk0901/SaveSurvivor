@@ -1,0 +1,100 @@
+{
+  "name": "Pocket Notes",
+  "old": "v1",
+  "new": "v2-broken",
+  "path": "/",
+  "ready": {
+    "selector": "#ready"
+  },
+  "version": {
+    "selector": "#version",
+    "old": "1.0",
+    "new": "2.0"
+  },
+  "initial": [
+    {
+      "type": "count",
+      "selector": "#notes li",
+      "equals": 0
+    }
+  ],
+  "seed": [
+    {
+      "type": "fill",
+      "selector": "#note",
+      "value": "Alpha"
+    },
+    {
+      "type": "click",
+      "selector": "#save"
+    },
+    {
+      "type": "fill",
+      "selector": "#note",
+      "value": "Bravo"
+    },
+    {
+      "type": "click",
+      "selector": "#save"
+    },
+    {
+      "type": "fill",
+      "selector": "#note",
+      "value": "Charlie"
+    },
+    {
+      "type": "click",
+      "selector": "#save"
+    }
+  ],
+  "before": [
+    {
+      "type": "count",
+      "selector": "#notes li",
+      "equals": 3
+    },
+    {
+      "type": "text",
+      "selector": "#title-0",
+      "equals": "Alpha"
+    },
+    {
+      "type": "text",
+      "selector": "#title-1",
+      "equals": "Bravo"
+    },
+    {
+      "type": "text",
+      "selector": "#title-2",
+      "equals": "Charlie"
+    }
+  ],
+  "after": [
+    {
+      "type": "count",
+      "selector": "#notes li",
+      "equals": 3
+    },
+    {
+      "type": "text",
+      "selector": "#title-0",
+      "equals": "Alpha"
+    },
+    {
+      "type": "text",
+      "selector": "#title-1",
+      "equals": "Bravo"
+    },
+    {
+      "type": "text",
+      "selector": "#title-2",
+      "equals": "Charlie"
+    }
+  ],
+  "storageKeys": [
+    "notes",
+    "notes-v2"
+  ],
+  "timeoutMs": 3000,
+  "screenshots": true
+}
